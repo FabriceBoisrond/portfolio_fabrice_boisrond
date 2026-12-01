@@ -211,3 +211,18 @@ function showFormResponse(message, type) {
     responseDiv.style.display = 'none';
   }, 5000);
 }
+/*====================================================================liens de candidature (?candidature=...)=====================================================================*/
+/* Exemple : fabrice-boisrond.com/?candidature=geiq-toulouse
+   Les boutons CV et lettre de l'accueil ouvrent alors la version de docs/geiq-toulouse/.
+   Sans ce paramètre, rien ne change. Pour une nouvelle candidature, ajouter une ligne ci-dessous. */
+(function () {
+  var candidatures = {
+    "geiq-toulouse": "docs/geiq-toulouse/"
+  };
+  var nom = new URLSearchParams(window.location.search).get("candidature");
+  var dossier = Object.prototype.hasOwnProperty.call(candidatures, nom) ? candidatures[nom] : null;
+  if (!dossier) return;
+  document.querySelectorAll('.home-info-cv-lettre a[href^="docs/"]').forEach(function (lien) {
+    lien.setAttribute("href", lien.getAttribute("href").replace("docs/", dossier));
+  });
+})();
